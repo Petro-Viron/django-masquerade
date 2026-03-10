@@ -1,6 +1,7 @@
-from django.conf.urls import patterns, url
+from django.urls import re_path
+from masquerade import views
 
-urlpatterns = patterns('',
-    url(r'^mask/$', 'masquerade.views.mask', name='start_masquerading'),
-    url(r'^unmask/$', 'masquerade.views.unmask', name='stop_masquerading'),
-)
+urlpatterns = [
+    re_path(r'^mask/$', views.mask, name='start_masquerading'),
+    re_path(r'^unmask/$', views.unmask, name='stop_masquerading'),
+]
